@@ -1,0 +1,1254 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --g-deep: #1B4332;
+    --g-sage: #2D6A4F;
+    --g-mint: #52B788;
+    --g-light: #95D5B2;
+    --g-pale: #D8F3DC;
+    --g-surface: #F8FAF8;
+    --g-card: #ffffff;
+    --g-text: #1A1A1A;
+    --g-muted: #6B7280;
+    --g-border: #E5EDE7;
+    --g-shadow: rgba(27,67,50,0.10);
+  }
+
+  .app-wrap {
+    font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+    background: var(--g-surface);
+    min-height: 600px;
+    display: flex;
+    justify-content: center;
+    padding: 24px 16px 40px;
+    overflow: hidden;
+  }
+
+  .phone {
+    width: 390px;
+    min-height: 780px;
+    background: var(--g-surface);
+    border-radius: 40px;
+    border: 2px solid var(--g-border);
+    box-shadow: 0 32px 80px rgba(27,67,50,0.18), 0 8px 24px rgba(27,67,50,0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .status-bar {
+    background: var(--g-deep);
+    color: white;
+    padding: 10px 20px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .top-bar {
+    background: white;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--g-border);
+  }
+
+  .logo {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--g-deep);
+    letter-spacing: -0.03em;
+  }
+  .logo span { color: var(--g-mint); }
+
+  .top-icons { display: flex; gap: 12px; align-items: center; }
+  .top-icon {
+    width: 34px; height: 34px;
+    background: var(--g-surface);
+    border-radius: 10px;
+    border: 1px solid var(--g-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; cursor: pointer;
+  }
+
+  .lang-pill {
+    background: var(--g-deep);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 20px;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+  }
+
+  .screen {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+  }
+  .screen::-webkit-scrollbar { display: none; }
+
+  .screen-content { padding: 0 0 80px; }
+
+  .greeting-section {
+    background: linear-gradient(160deg, var(--g-deep) 0%, var(--g-sage) 100%);
+    padding: 20px 20px 28px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .greeting-section::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -20px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(82,183,136,0.15);
+  }
+
+  .greeting-section::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 30px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(82,183,136,0.10);
+  }
+
+  .greeting-hello {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+
+  .greeting-sub {
+    font-size: 13px;
+    opacity: 0.8;
+    font-weight: 400;
+  }
+
+  .search-box {
+    margin: 14px 0 0;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    cursor: pointer;
+  }
+
+  .filter-row {
+    padding: 14px 20px 0;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .filter-row::-webkit-scrollbar { display: none; }
+
+  .chip {
+    white-space: nowrap;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    background: white;
+    border: 1.5px solid var(--g-border);
+    color: var(--g-muted);
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .chip.active {
+    background: var(--g-deep);
+    border-color: var(--g-deep);
+    color: white;
+  }
+
+  .section-header {
+    padding: 18px 20px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--g-text);
+    letter-spacing: -0.01em;
+  }
+  .see-all {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--g-mint);
+    cursor: pointer;
+  }
+
+  .rooms-scroll {
+    padding: 0 20px;
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .rooms-scroll::-webkit-scrollbar { display: none; }
+
+  .room-card {
+    flex-shrink: 0;
+    width: 200px;
+    background: var(--g-card);
+    border-radius: 18px;
+    border: 1px solid var(--g-border);
+    overflow: hidden;
+    box-shadow: 0 4px 20px var(--g-shadow);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .room-card:hover { transform: scale(0.98); }
+
+  .room-img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    position: relative;
+  }
+
+  .room-img-bg {
+    width: 100%;
+    height: 120px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .room-img-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+  }
+
+  .r1 { background: linear-gradient(135deg, #a8edce 0%, #52B788 100%); }
+  .r2 { background: linear-gradient(135deg, #b7e0c8 0%, #2D6A4F 100%); }
+  .r3 { background: linear-gradient(135deg, #cef0d9 0%, #74c69d 100%); }
+
+  .featured-badge {
+    position: absolute;
+    top: 8px; left: 8px;
+    background: var(--g-deep);
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  .heart-btn {
+    position: absolute;
+    top: 8px; right: 8px;
+    width: 28px; height: 28px;
+    background: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  .room-info {
+    padding: 10px 12px 12px;
+  }
+  .room-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--g-text);
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .room-price {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--g-deep);
+    margin-bottom: 6px;
+  }
+  .room-price span { font-size: 11px; font-weight: 500; color: var(--g-muted); }
+  .room-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+  .room-tag {
+    font-size: 10px;
+    background: var(--g-pale);
+    color: var(--g-sage);
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+  .room-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 7px;
+    font-size: 10px;
+    color: var(--g-muted);
+    font-weight: 500;
+  }
+
+  .categories-grid {
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+
+  .cat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  .cat-icon {
+    width: 48px; height: 48px;
+    background: var(--g-pale);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    transition: background 0.15s;
+  }
+  .cat-item:hover .cat-icon { background: var(--g-light); }
+  .cat-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--g-text);
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .scholarship-card {
+    margin: 0 20px 12px;
+    background: var(--g-card);
+    border-radius: 18px;
+    border: 1px solid var(--g-border);
+    overflow: hidden;
+    box-shadow: 0 4px 20px var(--g-shadow);
+    cursor: pointer;
+  }
+
+  .schol-img {
+    height: 90px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    position: relative;
+  }
+
+  .s1 { background: linear-gradient(135deg, #a8c8ed 0%, #3a7bd5 100%); }
+  .s2 { background: linear-gradient(135deg, #f0c8a8 0%, #d4845a 100%); }
+
+  .schol-body { padding: 12px 14px 14px; }
+  .schol-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+  .schol-name { font-size: 14px; font-weight: 700; color: var(--g-text); letter-spacing: -0.01em; }
+  .schol-funder { font-size: 11px; color: var(--g-muted); margin-bottom: 8px; }
+  .funded-badge {
+    background: #ECFDF5;
+    color: #065F46;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 20px;
+    border: 1px solid #A7F3D0;
+  }
+  .schol-deadline { font-size: 11px; color: var(--g-muted); margin-bottom: 10px; }
+  .apply-btn {
+    width: 100%;
+    background: var(--g-deep);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .apply-btn:hover { background: var(--g-sage); }
+
+  .country-tabs {
+    padding: 12px 20px 0;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .country-tabs::-webkit-scrollbar { display: none; }
+  .ctab {
+    white-space: nowrap;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    background: white;
+    border: 1.5px solid var(--g-border);
+    color: var(--g-muted);
+    cursor: pointer;
+  }
+  .ctab.active {
+    background: var(--g-deep);
+    border-color: var(--g-deep);
+    color: white;
+  }
+
+  .chat-wrap { padding: 14px 16px 0; display: flex; flex-direction: column; gap: 12px; }
+  .chat-header-card {
+    background: linear-gradient(135deg, var(--g-deep), var(--g-sage));
+    border-radius: 16px;
+    padding: 16px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .bot-avatar {
+    width: 44px; height: 44px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .chat-title { font-size: 14px; font-weight: 700; }
+  .chat-sub { font-size: 11px; opacity: 0.8; margin-top: 2px; }
+
+  .quick-chips {
+    display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none;
+  }
+  .quick-chips::-webkit-scrollbar { display: none; }
+  .qchip {
+    white-space: nowrap;
+    padding: 7px 13px;
+    background: white;
+    border: 1.5px solid var(--g-border);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--g-sage);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .msg-bot {
+    display: flex; gap: 8px; align-items: flex-end;
+  }
+  .msg-bot-avatar {
+    width: 28px; height: 28px;
+    background: var(--g-pale);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0;
+  }
+  .bubble-bot {
+    background: var(--g-pale);
+    color: var(--g-text);
+    padding: 10px 13px;
+    border-radius: 16px 16px 16px 4px;
+    font-size: 13px;
+    line-height: 1.5;
+    max-width: 240px;
+  }
+  .bubble-user {
+    background: var(--g-deep);
+    color: white;
+    padding: 10px 13px;
+    border-radius: 16px 16px 4px 16px;
+    font-size: 13px;
+    line-height: 1.5;
+    max-width: 220px;
+    margin-left: auto;
+  }
+  .typing-dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    background: var(--g-sage);
+    border-radius: 50%;
+    margin: 0 2px;
+    animation: blink 1.2s infinite;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes blink { 0%,80%,100% { opacity: 0.2; } 40% { opacity: 1; } }
+
+  .mini-room-card {
+    background: white;
+    border: 1px solid var(--g-border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    gap: 0;
+    max-width: 230px;
+    margin-top: 6px;
+  }
+  .mini-room-img {
+    width: 60px; height: 60px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .mini-room-info { padding: 8px 10px; flex: 1; }
+  .mini-room-name { font-size: 11px; font-weight: 700; color: var(--g-text); }
+  .mini-room-price { font-size: 12px; font-weight: 800; color: var(--g-deep); }
+  .view-btn {
+    margin-top: 4px;
+    background: var(--g-deep);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 8px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .chat-input-bar {
+    margin: 14px 16px 0;
+    background: white;
+    border: 1.5px solid var(--g-border);
+    border-radius: 16px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .chat-input-bar input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--g-text);
+    background: transparent;
+  }
+  .send-btn {
+    width: 32px; height: 32px;
+    background: var(--g-deep);
+    border: none;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    color: white;
+  }
+
+  .saved-tabs { display: flex; border-bottom: 1px solid var(--g-border); margin: 0 20px; gap: 0; }
+  .saved-tab {
+    flex: 1;
+    text-align: center;
+    padding: 12px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--g-muted);
+    cursor: pointer;
+    border-bottom: 2.5px solid transparent;
+    transition: all 0.15s;
+  }
+  .saved-tab.active {
+    color: var(--g-deep);
+    border-bottom-color: var(--g-deep);
+  }
+
+  .saved-grid { padding: 14px 20px 0; display: flex; flex-direction: column; gap: 10px; }
+  .saved-item {
+    background: white;
+    border: 1px solid var(--g-border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .saved-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .saved-info { flex: 1; }
+  .saved-name { font-size: 13px; font-weight: 700; color: var(--g-text); margin-bottom: 3px; }
+  .saved-meta { font-size: 11px; color: var(--g-muted); }
+  .trash-btn { font-size: 16px; cursor: pointer; opacity: 0.5; }
+
+  .profile-header {
+    background: linear-gradient(160deg, var(--g-deep), var(--g-sage));
+    padding: 24px 20px 28px;
+    display: flex; flex-direction: column; align-items: center;
+    color: white;
+  }
+  .avatar-circle {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    border: 3px solid rgba(255,255,255,0.5);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .profile-name { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .profile-school { font-size: 12px; opacity: 0.8; margin-bottom: 10px; }
+  .nationality-badge {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .profile-stats {
+    display: flex;
+    margin: 0 20px;
+    background: white;
+    border-radius: 16px;
+    border: 1px solid var(--g-border);
+    margin-top: -16px;
+    box-shadow: 0 4px 20px var(--g-shadow);
+  }
+  .stat-item {
+    flex: 1;
+    text-align: center;
+    padding: 14px 0;
+    position: relative;
+  }
+  .stat-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 25%; bottom: 25%;
+    width: 1px;
+    background: var(--g-border);
+  }
+  .stat-num { font-size: 20px; font-weight: 800; color: var(--g-deep); }
+  .stat-label { font-size: 10px; color: var(--g-muted); font-weight: 500; margin-top: 2px; }
+
+  .settings-list { padding: 16px 20px 0; display: flex; flex-direction: column; gap: 4px; }
+  .setting-item {
+    background: white;
+    border: 1px solid var(--g-border);
+    border-radius: 12px;
+    padding: 13px 14px;
+    display: flex; align-items: center; gap: 12px;
+    cursor: pointer;
+  }
+  .setting-icon { font-size: 18px; width: 22px; text-align: center; }
+  .setting-text { flex: 1; font-size: 13px; font-weight: 600; color: var(--g-text); }
+  .setting-arrow { font-size: 13px; color: var(--g-muted); }
+  .setting-item.danger .setting-text { color: #DC2626; }
+
+  .bottom-nav {
+    background: white;
+    border-top: 1px solid var(--g-border);
+    display: flex;
+    padding: 8px 0 12px;
+    position: sticky;
+    bottom: 0;
+  }
+  .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    padding: 4px 0;
+    position: relative;
+    transition: all 0.15s;
+  }
+  .nav-icon { font-size: 20px; }
+  .nav-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--g-muted);
+  }
+  .nav-item.active .nav-label { color: var(--g-deep); }
+  .nav-badge {
+    position: absolute;
+    top: 0; right: 22%;
+    width: 8px; height: 8px;
+    background: #EF4444;
+    border-radius: 50%;
+    border: 1.5px solid white;
+  }
+
+  .screen-panel { display: none; }
+  .screen-panel.active { display: block; }
+</style>
+
+<div class="app-wrap">
+  <div class="phone">
+    <div class="status-bar">
+      <span>9:41</span>
+      <span>●●● 5G ▮▮▮▮</span>
+    </div>
+    <div class="top-bar">
+      <div class="logo">Roomie<span>Way</span></div>
+      <div class="top-icons">
+        <div class="top-icon">🔍</div>
+        <div class="top-icon" style="position:relative;">🔔<span style="position:absolute;top:2px;right:2px;width:7px;height:7px;background:#EF4444;border-radius:50%;border:1.5px solid white;display:block;"></span></div>
+        <div class="lang-pill" onclick="toggleLang()"><span id="lang-text">EN</span></div>
+      </div>
+    </div>
+
+    <div class="screen" id="main-screen">
+      <div id="home-panel" class="screen-panel active">
+        <div class="screen-content">
+          <div class="greeting-section">
+            <div class="greeting-hello" id="greeting-text">Hello, Sophea 👋</div>
+            <div class="greeting-sub" id="greeting-sub-text">Find your perfect room near your school</div>
+            <div class="search-box">
+              <span>🔍</span>
+              <span id="search-placeholder">Search rooms, areas, schools...</span>
+            </div>
+          </div>
+
+          <div class="filter-row" id="filter-row">
+            <div class="chip active" onclick="setChip(this)">Value</div>
+            <div class="chip" onclick="setChip(this)">Distance</div>
+            <div class="chip" onclick="setChip(this)">Single Room</div>
+            <div class="chip" onclick="setChip(this)">Shared Room</div>
+            <div class="chip" onclick="setChip(this)">WiFi Included</div>
+            <div class="chip" onclick="setChip(this)">Top Rated</div>
+          </div>
+
+          <div class="section-header">
+            <div class="section-title" id="featured-title">Featured Rooms</div>
+            <div class="see-all">See all</div>
+          </div>
+
+          <div class="rooms-scroll">
+            <div class="room-card">
+              <div class="room-img-bg r1" style="position:relative;">
+                <div class="room-img-placeholder">🏠</div>
+                <div class="featured-badge">FEATURED</div>
+                <div class="heart-btn" onclick="toggleHeart(this)">🤍</div>
+              </div>
+              <div class="room-info">
+                <div class="room-name">Bright Studio Near RUPP</div>
+                <div class="room-price">$120 <span>/ month</span></div>
+                <div class="room-tags">
+                  <span class="room-tag">WiFi</span>
+                  <span class="room-tag">AC</span>
+                  <span class="room-tag">Security</span>
+                </div>
+                <div class="room-meta">
+                  <span>📍 0.5km from RUPP</span>
+                  <span>⭐ 4.8</span>
+                </div>
+              </div>
+            </div>
+            <div class="room-card">
+              <div class="room-img-bg r2" style="position:relative;">
+                <div class="room-img-placeholder">🏡</div>
+                <div class="heart-btn" onclick="toggleHeart(this)">❤️</div>
+              </div>
+              <div class="room-info">
+                <div class="room-name">Cozy Shared Apt, BKK1</div>
+                <div class="room-price">$85 <span>/ month</span></div>
+                <div class="room-tags">
+                  <span class="room-tag">Kitchen</span>
+                  <span class="room-tag">Laundry</span>
+                </div>
+                <div class="room-meta">
+                  <span>📍 1.2km from ITC</span>
+                  <span>⭐ 4.6</span>
+                </div>
+              </div>
+            </div>
+            <div class="room-card">
+              <div class="room-img-bg r3" style="position:relative;">
+                <div class="room-img-placeholder">🏘️</div>
+                <div class="featured-badge">FEATURED</div>
+                <div class="heart-btn" onclick="toggleHeart(this)">🤍</div>
+              </div>
+              <div class="room-info">
+                <div class="room-name">Modern Suite, Toul Kork</div>
+                <div class="room-price">$160 <span>/ month</span></div>
+                <div class="room-tags">
+                  <span class="room-tag">Pool</span>
+                  <span class="room-tag">Gym</span>
+                  <span class="room-tag">WiFi</span>
+                </div>
+                <div class="room-meta">
+                  <span>📍 2.0km from ISPP</span>
+                  <span>⭐ 4.9</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-header">
+            <div class="section-title">Browse</div>
+          </div>
+          <div class="categories-grid">
+            <div class="cat-item"><div class="cat-icon">🛏️</div><div class="cat-label">Single Rooms</div></div>
+            <div class="cat-item"><div class="cat-icon">🏢</div><div class="cat-label">Apartments</div></div>
+            <div class="cat-item"><div class="cat-icon">👥</div><div class="cat-label">Shared Rooms</div></div>
+            <div class="cat-item"><div class="cat-icon">🎓</div><div class="cat-label">Near School</div></div>
+            <div class="cat-item"><div class="cat-icon">💚</div><div class="cat-label">Budget Options</div></div>
+          </div>
+
+          <div class="section-header" style="margin-top:6px;">
+            <div class="section-title" id="rec-title">Recommended For You</div>
+            <div class="see-all">See all</div>
+          </div>
+          <div style="padding: 0 20px; display:flex; flex-direction:column; gap:10px;">
+            <div class="saved-item" style="cursor:pointer;">
+              <div class="saved-icon r1" style="border-radius:12px;">🏠</div>
+              <div class="saved-info">
+                <div class="saved-name">Quiet Room, Chamkarmon</div>
+                <div class="saved-meta">$95/mo · WiFi · AC · 0.8km from RUPP</div>
+              </div>
+              <div style="font-size:12px;color:#52B788;font-weight:700;">⭐ 4.7</div>
+            </div>
+            <div class="saved-item" style="cursor:pointer;">
+              <div class="saved-icon r3" style="border-radius:12px;">🏡</div>
+              <div class="saved-info">
+                <div class="saved-name">Budget Single, Sen Sok</div>
+                <div class="saved-meta">$70/mo · Shared Kitchen · 1.5km from Norton</div>
+              </div>
+              <div style="font-size:12px;color:#52B788;font-weight:700;">⭐ 4.5</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="scholarships-panel" class="screen-panel">
+        <div class="screen-content">
+          <div class="greeting-section" style="padding:18px 20px 20px;">
+            <div class="greeting-hello" style="font-size:18px;" id="schol-title-text">Scholarships 🎓</div>
+            <div class="greeting-sub" id="schol-sub-text">Discover funding for your future</div>
+            <div class="search-box" style="margin-top:12px;">🔍 <span id="schol-search">Search scholarships...</span></div>
+          </div>
+          <div class="country-tabs">
+            <div class="ctab active">All</div>
+            <div class="ctab">🇺🇸 USA</div>
+            <div class="ctab">🇦🇺 Australia</div>
+            <div class="ctab">🇬🇧 UK</div>
+            <div class="ctab">🌏 Asia</div>
+            <div class="ctab">🇰🇭 Cambodia</div>
+          </div>
+          <div class="section-header">
+            <div class="section-title" id="featured-schol">Featured Scholarships</div>
+          </div>
+          <div class="scholarship-card">
+            <div class="schol-img s1">
+              <span style="font-size:48px;">🗽</span>
+              <div style="position:absolute;top:10px;left:12px;font-size:18px;">🇺🇸</div>
+              <div class="heart-btn" style="position:absolute;top:8px;right:8px;" onclick="toggleHeart(this)">🤍</div>
+            </div>
+            <div class="schol-body">
+              <div class="schol-top">
+                <div class="schol-name">Fulbright Program 2025</div>
+                <div class="funded-badge">Full Funded</div>
+              </div>
+              <div class="schol-funder">U.S. Department of State</div>
+              <div class="schol-deadline">📅 Deadline: Dec 15, 2025</div>
+              <button class="apply-btn">Apply Now</button>
+            </div>
+          </div>
+          <div class="scholarship-card">
+            <div class="schol-img s2">
+              <span style="font-size:48px;">🦘</span>
+              <div style="position:absolute;top:10px;left:12px;font-size:18px;">🇦🇺</div>
+              <div class="heart-btn" style="position:absolute;top:8px;right:8px;" onclick="toggleHeart(this)">🤍</div>
+            </div>
+            <div class="schol-body">
+              <div class="schol-top">
+                <div class="schol-name">Australia Awards</div>
+                <div class="funded-badge">Full Funded</div>
+              </div>
+              <div class="schol-funder">Australian Government DFAT</div>
+              <div class="schol-deadline">📅 Deadline: Apr 30, 2025</div>
+              <button class="apply-btn">Apply Now</button>
+            </div>
+          </div>
+          <div class="section-header"><div class="section-title" id="all-schol-title">All Scholarships</div></div>
+          <div style="padding: 0 20px; display:flex; flex-direction:column; gap:8px;">
+            <div class="saved-item">
+              <div style="font-size:22px;">🇬🇧</div>
+              <div class="saved-info">
+                <div class="saved-name">Chevening Scholarship</div>
+                <div class="saved-meta">UK Gov · Full Funded · Due Nov 2025</div>
+              </div>
+              <button style="background:var(--g-deep);color:white;border:none;border-radius:8px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;">Apply</button>
+            </div>
+            <div class="saved-item">
+              <div style="font-size:22px;">🇯🇵</div>
+              <div class="saved-info">
+                <div class="saved-name">MEXT Scholarship</div>
+                <div class="saved-meta">Japan Gov · Full Funded · Due May 2025</div>
+              </div>
+              <button style="background:var(--g-deep);color:white;border:none;border-radius:8px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;">Apply</button>
+            </div>
+            <div class="saved-item">
+              <div style="font-size:22px;">🇰🇭</div>
+              <div class="saved-info">
+                <div class="saved-name">RUPP Excellence Grant</div>
+                <div class="saved-meta">RUPP · Partial · Due Mar 2025</div>
+              </div>
+              <button style="background:var(--g-deep);color:white;border:none;border-radius:8px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;">Apply</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="saved-panel" class="screen-panel">
+        <div class="screen-content">
+          <div style="padding:18px 20px 8px;">
+            <div style="font-size:20px;font-weight:800;color:var(--g-text);letter-spacing:-0.02em;" id="saved-title-text">Saved ❤️</div>
+          </div>
+          <div class="saved-tabs">
+            <div class="saved-tab active" onclick="setSavedTab(this,'rooms')">Rooms (3)</div>
+            <div class="saved-tab" onclick="setSavedTab(this,'schols')">Scholarships (2)</div>
+          </div>
+          <div id="saved-rooms" class="saved-grid">
+            <div class="saved-item">
+              <div class="saved-icon r2">🏡</div>
+              <div class="saved-info">
+                <div class="saved-name">Cozy Shared Apt, BKK1</div>
+                <div class="saved-meta">$85/mo · ⭐ 4.6 · 1.2km from ITC</div>
+              </div>
+              <div class="trash-btn" onclick="removeItem(this)">🗑️</div>
+            </div>
+            <div class="saved-item">
+              <div class="saved-icon r3">🏘️</div>
+              <div class="saved-info">
+                <div class="saved-name">Modern Suite, Toul Kork</div>
+                <div class="saved-meta">$160/mo · ⭐ 4.9 · 2.0km from ISPP</div>
+              </div>
+              <div class="trash-btn" onclick="removeItem(this)">🗑️</div>
+            </div>
+            <div class="saved-item">
+              <div class="saved-icon r1">🏠</div>
+              <div class="saved-info">
+                <div class="saved-name">Budget Single, Sen Sok</div>
+                <div class="saved-meta">$70/mo · ⭐ 4.5 · 1.5km from Norton</div>
+              </div>
+              <div class="trash-btn" onclick="removeItem(this)">🗑️</div>
+            </div>
+          </div>
+          <div id="saved-schols" class="saved-grid" style="display:none;">
+            <div class="saved-item">
+              <div style="font-size:28px;">🇺🇸</div>
+              <div class="saved-info">
+                <div class="saved-name">Fulbright Program 2025</div>
+                <div class="saved-meta">Full Funded · Due Dec 15, 2025</div>
+              </div>
+              <div class="trash-btn" onclick="removeItem(this)">🗑️</div>
+            </div>
+            <div class="saved-item">
+              <div style="font-size:28px;">🇦🇺</div>
+              <div class="saved-info">
+                <div class="saved-name">Australia Awards</div>
+                <div class="saved-meta">Full Funded · Due Apr 30, 2025</div>
+              </div>
+              <div class="trash-btn" onclick="removeItem(this)">🗑️</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="chat-panel" class="screen-panel">
+        <div class="screen-content">
+          <div class="chat-wrap">
+            <div class="chat-header-card">
+              <div class="bot-avatar">🤖</div>
+              <div>
+                <div class="chat-title">RoomieWay Assistant</div>
+                <div class="chat-sub" id="chat-sub-text">Powered by Claude AI · Always here to help</div>
+              </div>
+            </div>
+            <div class="quick-chips">
+              <div class="qchip" onclick="sendQuickMsg('Find cheap rooms')">Find cheap rooms</div>
+              <div class="qchip" onclick="sendQuickMsg('Rooms near my school')">Near my school</div>
+              <div class="qchip" onclick="sendQuickMsg('Show scholarships')">Scholarships</div>
+              <div class="qchip" onclick="sendQuickMsg('Compare facilities')">Compare</div>
+              <div class="qchip" onclick="sendQuickMsg('Help me')">Help</div>
+            </div>
+            <div class="msg-bot">
+              <div class="msg-bot-avatar">🤖</div>
+              <div>
+                <div class="bubble-bot" id="welcome-msg">Hi Sophea! 👋 Ask me anything about rooms, scholarships, or your budget. I'm here to help! 🏠</div>
+              </div>
+            </div>
+            <div class="msg-bot">
+              <div class="msg-bot-avatar">🤖</div>
+              <div>
+                <div class="bubble-bot" id="bot-prompt">What are you looking for today?</div>
+                <div class="mini-room-card" style="margin-top:8px;">
+                  <div class="mini-room-img r1">🏠</div>
+                  <div class="mini-room-info">
+                    <div class="mini-room-name">Bright Studio Near RUPP</div>
+                    <div class="mini-room-price">$120/mo</div>
+                    <button class="view-btn">View Room</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;">
+              <div class="bubble-user" id="user-msg1">Show me cheap rooms near RUPP please</div>
+            </div>
+            <div class="msg-bot" id="typing-indicator">
+              <div class="msg-bot-avatar">🤖</div>
+              <div class="bubble-bot">
+                <span class="typing-dot"></span>
+                <span class="typing-dot"></span>
+                <span class="typing-dot"></span>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input-bar">
+            <input type="text" id="chat-input" placeholder="Ask anything..." />
+            <div class="send-btn" onclick="sendChatMsg()">➤</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="profile-panel" class="screen-panel">
+        <div class="screen-content">
+          <div class="profile-header">
+            <div class="avatar-circle">SP</div>
+            <div class="profile-name">Sophea Prak</div>
+            <div class="profile-school">Royal University of Phnom Penh</div>
+            <div class="nationality-badge">🇰🇭 Cambodian</div>
+          </div>
+          <div class="profile-stats">
+            <div class="stat-item">
+              <div class="stat-num">3</div>
+              <div class="stat-label">Saved Rooms</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">2</div>
+              <div class="stat-label">Scholarships</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">1</div>
+              <div class="stat-label">Applications</div>
+            </div>
+          </div>
+          <div class="settings-list">
+            <div class="setting-item"><div class="setting-icon">⚙️</div><div class="setting-text" id="acc-settings">Account Settings</div><div class="setting-arrow">›</div></div>
+            <div class="setting-item"><div class="setting-icon">🌐</div><div class="setting-text" id="lang-setting">Language</div><div class="setting-arrow"><div class="lang-pill" style="display:inline-block;" onclick="toggleLang()"><span id="lang-text2">EN</span></div></div></div>
+            <div class="setting-item"><div class="setting-icon">🔔</div><div class="setting-text" id="notif-setting">Notifications</div><div class="setting-arrow">›</div></div>
+            <div class="setting-item"><div class="setting-icon">❓</div><div class="setting-text" id="help-setting">Help & Support</div><div class="setting-arrow">›</div></div>
+            <div class="setting-item danger" style="margin-top:8px;"><div class="setting-icon">🚪</div><div class="setting-text" id="logout-setting">Log Out</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-nav">
+      <div class="nav-item active" onclick="switchTab('home',this)">
+        <div class="nav-icon">🏠</div>
+        <div class="nav-label" id="nav-home">Home</div>
+      </div>
+      <div class="nav-item" onclick="switchTab('scholarships',this)">
+        <div class="nav-icon">🎓</div>
+        <div class="nav-label" id="nav-schols">Scholarships</div>
+        <div class="nav-badge"></div>
+      </div>
+      <div class="nav-item" onclick="switchTab('saved',this)">
+        <div class="nav-icon">❤️</div>
+        <div class="nav-label" id="nav-saved">Saved</div>
+      </div>
+      <div class="nav-item" onclick="switchTab('chat',this)">
+        <div class="nav-icon">🤖</div>
+        <div class="nav-label" id="nav-chat">Chatbot</div>
+        <div class="nav-badge"></div>
+      </div>
+      <div class="nav-item" onclick="switchTab('profile',this)">
+        <div class="nav-icon">👤</div>
+        <div class="nav-label" id="nav-profile">Profile</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let isKhmer = false;
+
+const translations = {
+  en: {
+    greeting: 'Hello, Kornitha 👋',
+    greetingSub: 'Find your perfect room near your school',
+    searchPlaceholder: 'Search rooms, areas, schools...',
+    featuredTitle: 'Featured Rooms',
+    recTitle: 'Recommended For You',
+    scholTitle: 'Scholarships 🎓',
+    scholSub: 'Discover funding for your future',
+    scholSearch: 'Search scholarships...',
+    featuredSchol: 'Featured Scholarships',
+    allScholTitle: 'All Scholarships',
+    savedTitle: 'Saved ❤️',
+    chatSub: 'Powered by Claude AI · Always here to help',
+    welcomeMsg: 'Hi Sophea! 👋 Ask me anything about rooms, scholarships, or your budget. I\'m here to help! 🏠',
+    botPrompt: 'What are you looking for today?',
+    userMsg1: 'Show me cheap rooms near RUPP please',
+    navHome: 'Home',
+    navSchols: 'Scholarships',
+    navSaved: 'Saved',
+    navChat: 'Chatbot',
+    navProfile: 'Profile',
+    accSettings: 'Account Settings',
+    langSetting: 'Language',
+    notifSetting: 'Notifications',
+    helpSetting: 'Help & Support',
+    logoutSetting: 'Log Out',
+  },
+  kh: {
+    greeting: 'សួស្ដី កនិដ្ឋា 👋',
+    greetingSub: 'រកបន្ទប់ល្អិតល្អន់ជិតសាលារបស់អ្នក',
+    searchPlaceholder: 'ស្វែងរកបន្ទប់ តំបន់ សាលា...',
+    featuredTitle: 'បន្ទប់ពិសេស',
+    recTitle: 'ណែនាំសម្រាប់អ្នក',
+    scholTitle: 'អាហារូបករណ៍ 🎓',
+    scholSub: 'រកមើលការគាំទ្រសម្រាប់អនាគតរបស់អ្នក',
+    scholSearch: 'ស្វែងរកអាហារូបករណ៍...',
+    featuredSchol: 'អាហារូបករណ៍ពិសេស',
+    allScholTitle: 'អាហារូបករណ៍ទាំងអស់',
+    savedTitle: 'រក្សាទុក ❤️',
+    chatSub: 'ដំណើរការដោយ Claude AI · ជួយអ្នកគ្រប់ពេល',
+    welcomeMsg: 'ជំរាបសួរ សុភា! 👋 សួរខ្ញុំអំពីបន្ទប់ អាហារូបករណ៍ ឬថវិការបស់អ្នក ខ្ញុំនៅទីនេះជួយ! 🏠',
+    botPrompt: 'តើអ្នករកអ្វីថ្ងៃនេះ?',
+    userMsg1: 'សូមបង្ហាញបន្ទប់ថោកជិត RUPP',
+    navHome: 'ទំព័រដើម',
+    navSchols: 'អាហារូបករណ៍',
+    navSaved: 'រក្សាទុក',
+    navChat: 'ជំនួយ AI',
+    navProfile: 'គណនី',
+    accSettings: 'ការកំណត់គណនី',
+    langSetting: 'ភាសា',
+    notifSetting: 'សារជូនដំណឹង',
+    helpSetting: 'ជំនួយ',
+    logoutSetting: 'ចាកចេញ',
+  }
+};
+
+function toggleLang() {
+  isKhmer = !isKhmer;
+  const lang = isKhmer ? 'kh' : 'en';
+  const t = translations[lang];
+  document.getElementById('lang-text').textContent = isKhmer ? 'ខ្មែរ' : 'EN';
+  document.getElementById('lang-text2').textContent = isKhmer ? 'ខ្មែរ' : 'EN';
+  const ids = ['greeting-text','greeting-sub','search-placeholder','featured-title','rec-title',
+    'schol-title-text','schol-sub-text','schol-search','featured-schol','all-schol-title',
+    'saved-title-text','chat-sub-text','welcome-msg','bot-prompt','user-msg1',
+    'nav-home','nav-schols','nav-saved','nav-chat','nav-profile',
+    'acc-settings','lang-setting','notif-setting','help-setting','logout-setting'];
+  const keys = ['greeting','greetingSub','searchPlaceholder','featuredTitle','recTitle',
+    'scholTitle','scholSub','scholSearch','featuredSchol','allScholTitle',
+    'savedTitle','chatSub','welcomeMsg','botPrompt','userMsg1',
+    'navHome','navSchols','navSaved','navChat','navProfile',
+    'accSettings','langSetting','notifSetting','helpSetting','logoutSetting'];
+  ids.forEach((id,i) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = t[keys[i]];
+  });
+}
+
+function switchTab(tab, el) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.screen-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(tab + '-panel').classList.add('active');
+}
+
+function setChip(el) {
+  document.querySelectorAll('#filter-row .chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function toggleHeart(el) {
+  el.textContent = el.textContent === '🤍' ? '❤️' : '🤍';
+}
+
+function removeItem(btn) {
+  btn.closest('.saved-item').remove();
+}
+
+function setSavedTab(el, section) {
+  document.querySelectorAll('.saved-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('saved-rooms').style.display = section === 'rooms' ? 'flex' : 'none';
+  document.getElementById('saved-schols').style.display = section === 'schols' ? 'flex' : 'none';
+}
+
+function sendQuickMsg(msg) {
+  document.getElementById('chat-input').value = msg;
+  sendChatMsg();
+}
+
+async function sendChatMsg() {
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+
+  const chatWrap = document.querySelector('.chat-wrap');
+  const userBubble = document.createElement('div');
+  userBubble.style.cssText = 'display:flex;justify-content:flex-end;margin-top:4px;';
+  userBubble.innerHTML = `<div class="bubble-user">${msg}</div>`;
+  chatWrap.appendChild(userBubble);
+
+  const typingEl = document.createElement('div');
+  typingEl.className = 'msg-bot';
+  typingEl.innerHTML = `<div class="msg-bot-avatar">🤖</div><div class="bubble-bot"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>`;
+  chatWrap.appendChild(typingEl);
+  typingEl.scrollIntoView({behavior:'smooth',block:'end'});
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: 'You are RoomieWay Assistant, a friendly student housing and scholarship guide for Cambodian students. Help them find affordable rooms and scholarships. Keep responses short (2-3 sentences), warm, and encouraging. Reference Cambodian context (RUPP, ITC, Phnom Penh areas) naturally. Add relevant emojis.',
+        messages: [{ role: 'user', content: msg }]
+      })
+    });
+    const data = await resp.json();
+    const reply = data.content?.[0]?.text || 'I\'m here to help! Try asking about rooms or scholarships. 🏠';
+    typingEl.remove();
+    const botBubble = document.createElement('div');
+    botBubble.className = 'msg-bot';
+    botBubble.innerHTML = `<div class="msg-bot-avatar">🤖</div><div class="bubble-bot">${reply}</div>`;
+    chatWrap.appendChild(botBubble);
+    botBubble.scrollIntoView({behavior:'smooth',block:'end'});
+  } catch(e) {
+    typingEl.remove();
+    const botBubble = document.createElement('div');
+    botBubble.className = 'msg-bot';
+    botBubble.innerHTML = `<div class="msg-bot-avatar">🤖</div><div class="bubble-bot">I'm having trouble connecting right now. Try again! 🔄</div>`;
+    chatWrap.appendChild(botBubble);
+  }
+}
+</script>
